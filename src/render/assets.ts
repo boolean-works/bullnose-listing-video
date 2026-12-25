@@ -11,13 +11,27 @@ export async function loadPictures(photos: Photo[], signal?: AbortSignal): Promi
   const out = new Map<string, Picture>()
   await Promise.all(
     photos.map(async (p) => {
-      const res = await fetch(p.src, { signal })
-      if (!res.ok) throw new Error(`Couldn't load the photo “${p.alt || p.id}” (${res.status}).`)
-      const blob = await res.blob()
-      out.set(p.id, await decode(blob))
+      out.set(p.id, await decode(await download(p, signal)))
     }),
   )
   return out
+}
+
+/** Fetches a photo, trying once more if the connection drops: phones on patchy data lose requests. */
+async function download(p: Photo, signal?: AbortSignal): Promise<Blob> {
+  const name = p.alt || p.id
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(p.src, { signal })
+      if (!res.ok) throw new Error(`Couldn't load the photo “${name}” (the server answered ${res.status}).`)
+      return await res.blob()
+    } catch (e) {
+      if (signal?.aborted) throw e
+      if (e instanceof TypeError && attempt < 2) continue
+      if (e instanceof TypeError) throw new Error(`Couldn't download the photo “${name}”. Check the connection and try again.`)
+      throw e
+    }
+  }
 }
 
 async function decode(blob: Blob): Promise<Picture> {

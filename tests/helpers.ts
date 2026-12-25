@@ -38,7 +38,9 @@ export async function formats(page: Page, want: ("9:16" | "1:1" | "16:9")[]) {
 export async function makeAndDownload(page: Page, aspect: "9:16" | "1:1" | "16:9", engine: "webcodecs" | "ffmpeg", timeout = 120_000): Promise<string> {
   await page.getByRole("button", { name: /Make the video/ }).click()
   const card = page.locator(`li[data-render="${aspect}"][data-status="done"][data-engine="${engine}"]`)
-  await expect(card).toBeVisible({ timeout })
+  const failed = page.locator(`li[data-render="${aspect}"][data-status="failed"]`)
+  await expect(card.or(failed)).toBeVisible({ timeout })
+  if (await failed.isVisible()) throw new Error(`The ${aspect} render failed: ${(await failed.innerText()).replace(/\s+/g, " ")}`)
   const [dl] = await Promise.all([page.waitForEvent("download"), card.getByRole("link", { name: /Download the MP4/ }).click()])
   return save(dl)
 }

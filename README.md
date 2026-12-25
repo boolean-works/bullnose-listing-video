@@ -224,4 +224,15 @@ BASE_URL=https://bullnose-listing-video.vercel.app pnpm test:e2e
   - The full studio flow: blocked caption, fix, approve, render, then ffprobe on the download (codec, size, 30 to 45 s, frame count). Approval withdrawn on edit.
   - Own-photo upload to a square MP4.
   - The forced ffmpeg.wasm fallback.
-  - Local results: 41 passed, 7 skipped (the API, upload and fallback tests run on desktop only).
+  - Local: 41 passed, 7 skipped (the API, upload and fallback tests run on desktop only).
+  - Live (https://bullnose-listing-video.vercel.app, 25 Dec 2026): first full run 41 passed, 7 skipped. Second full run 40 passed, 7 skipped, 1 failed: a mobile test timed out waiting 60 s for the UI kit's script while four workers were downloading photos and rendering at once. That test then passed 6 of 6 on its own.
+  - Earlier live runs, before the retry fix, showed the same load problem as a raw "Failed to fetch" when a photo request dropped. Photo downloads now retry once and then show a plain-English error.
+- **Lighthouse (mobile, live, 25 Dec 2026):** performance / accessibility / best practices / SEO.
+
+  | Page | Scores |
+  |---|---|
+  | Home | 100 / 100 / 100 / 100 (LCP 0.9 s) |
+  | Studio | 97 / 100 / 100 / 100 (LCP 1.1 s, TBT 190 ms) |
+  | How it works | 100 / 100 / 100 / 100 (LCP 1.1 s) |
+
+  The studio scores lowest because it ships Web Awesome's components and Mediabunny with the page. ffmpeg.wasm loads only when the fallback runs.

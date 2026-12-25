@@ -123,7 +123,7 @@ export default function HowItWorks() {
                   <td className="p-3">
                     {r.probe && r.ms ? `Vertical video in ${secs(r.ms)}, ${mb(r.bytes!)}, ${r.probe.nb_read_frames} frames, ${r.probe.duration.toFixed(1)} s` : r.error}
                   </td>
-                  <td className="p-3">Measured</td>
+                  <td className="p-3">{r.error ? "Tried; not measured" : "Measured"}</td>
                 </tr>
               ))}
               <tr className="border-t border-line align-top">

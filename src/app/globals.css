@@ -1,0 +1,146 @@
+/* Web Awesome's layers first, then Tailwind's, so Tailwind utilities win over the kit's defaults.
+   The kit's theme CSS is imported in layout.tsx, before this file. */
+@layer wa-native, wa-base, wa-utilities, wa-color-palette, wa-color-variant, wa-theme, wa-theme-dimension, wa-theme-overrides, theme, base, components, utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-paper: #f7f3ec;
+  --color-limestone: #ece4d6;
+  --color-line: #ddd3c2;
+  --color-clay: #a63d1c;
+  --color-clay-50: #fbeee8;
+  --color-sky: #1f5f99;
+  --color-night: #141a22;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+/* The kit's tokens, set to this product's type, colours and touch sizes. */
+@layer wa-theme-overrides {
+  :root {
+    --wa-font-family-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    --wa-font-family-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    --wa-font-family-code: var(--font-mono), ui-monospace, monospace;
+    --wa-form-control-height: 2.75rem;
+    --wa-border-radius-scale: 0.8;
+    --wa-color-brand-fill-loud: #a63d1c;
+    --wa-color-brand-fill-normal: #f6d9cd;
+    --wa-color-brand-fill-quiet: #fbeee8;
+    --wa-color-brand-border-loud: #a63d1c;
+    --wa-color-brand-border-normal: #e3a991;
+    --wa-color-brand-border-quiet: #f2cfc1;
+    --wa-color-brand-on-loud: #ffffff;
+    --wa-color-brand-on-normal: #6e2510;
+    --wa-color-brand-on-quiet: #7a2a12;
+    --wa-color-focus: #1f5f99;
+    --wa-color-surface-default: #fffdf9;
+    --wa-color-surface-raised: #ffffff;
+    --wa-color-surface-lowered: #f3ede2;
+    --wa-color-surface-border: #ddd3c2;
+    --wa-color-text-normal: #1c1917;
+    --wa-color-text-quiet: #57534e;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--color-clay);
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+  /* Kit elements stay invisible until they are defined, so nothing flashes unstyled. */
+  :not(:defined) {
+    visibility: hidden;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap { padding-inline: 1.5rem; }
+  }
+  .skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -3rem;
+    z-index: 50;
+    background: var(--color-ink);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+  }
+  .skip-link:focus { top: 0.5rem; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-clay);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--color-clay); color: #fff; }
+  .btn-primary:hover { background: #8c3216; }
+  .btn-quiet { border: 1px solid var(--color-line); color: var(--color-ink); background: #fff; }
+  .card {
+    background: #fffdf9;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+  }
+  .mono { font-family: var(--font-mono); }
+  .stack > * { min-width: 0; }
+}
+
+/* Segmented controls: Web Awesome's button-style radios, drawn as one joined bar. */
+@layer components {
+  wa-radio[appearance="button"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  wa-radio[appearance="button"]:first-of-type { border-radius: 0.6rem 0 0 0.6rem; }
+  wa-radio[appearance="button"]:last-of-type { border-radius: 0 0.6rem 0.6rem 0; }
+  wa-radio[appearance="button"] + wa-radio[appearance="button"] { margin-left: -1px; }
+  wa-radio[appearance="button"]:state(checked) { background: var(--color-clay); border-color: var(--color-clay); color: #fff; }
+  wa-radio[appearance="button"]:focus-visible,
+  wa-radio[appearance="button"]:has(:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: 2px; position: relative; z-index: 1; }
+}

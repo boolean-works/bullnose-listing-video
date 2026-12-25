@@ -1,0 +1,90 @@
+{
+  "measured": "2026-12-25",
+  "how": "scripts/sample-run.mts drives the studio in headless Google Chrome: the sample listing's template script, approval, then each format. Every file is checked with ffprobe (frames counted by decoding).",
+  "machine": "MacBook Air, Apple M4 (10 cores), macOS",
+  "browser": "Google Chrome 159.0.8154.113, headless",
+  "script": {
+    "scenes": 9,
+    "summary": "9 scenes, 39.8 s with the 4 s end card.",
+    "checks": "Every caption passes the checks."
+  },
+  "renders": [
+    {
+      "aspect": "9:16",
+      "engine": "webcodecs",
+      "codec": "avc1.640028",
+      "ms": 5485,
+      "loadMs": 0,
+      "bytes": 29922272,
+      "probe": {
+        "codec": "h264",
+        "profile": "High",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "frames": 1194,
+        "pixFmt": "yuv420p",
+        "duration": 39.8,
+        "bytes": 29922272
+      }
+    },
+    {
+      "aspect": "1:1",
+      "engine": "webcodecs",
+      "codec": "avc1.640020",
+      "ms": 3382,
+      "loadMs": 0,
+      "bytes": 22483504,
+      "probe": {
+        "codec": "h264",
+        "profile": "High",
+        "width": 1080,
+        "height": 1080,
+        "fps": "30/1",
+        "frames": 1194,
+        "pixFmt": "yuv420p",
+        "duration": 39.8,
+        "bytes": 22483504
+      }
+    },
+    {
+      "aspect": "16:9",
+      "engine": "webcodecs",
+      "codec": "avc1.640028",
+      "ms": 5317,
+      "loadMs": 0,
+      "bytes": 29922158,
+      "probe": {
+        "codec": "h264",
+        "profile": "High",
+        "width": 1920,
+        "height": 1080,
+        "fps": "30/1",
+        "frames": 1194,
+        "pixFmt": "yuv420p",
+        "duration": 39.8,
+        "bytes": 29922158
+      }
+    },
+    {
+      "aspect": "9:16",
+      "engine": "ffmpeg",
+      "codec": "h264 (libx264, ffmpeg.wasm)",
+      "ms": 116261,
+      "loadMs": 43015,
+      "bytes": 23952211,
+      "probe": {
+        "codec": "h264",
+        "profile": "High",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "frames": 1194,
+        "pixFmt": "yuv420p",
+        "duration": 39.8,
+        "bytes": 23952211
+      }
+    }
+  ],
+  "sampleVideoBytes": 29922272
+}

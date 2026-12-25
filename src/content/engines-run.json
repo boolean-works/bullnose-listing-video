@@ -1,0 +1,52 @@
+{
+  "measured": "2026-12-25",
+  "machine": "MacBook Air, Apple M4, macOS",
+  "runs": [
+    {
+      "browser": "Chrome for Testing (Playwright Chromium)",
+      "version": "161.0.8219.4",
+      "avc": "High 4.0 supported",
+      "detected": "webcodecs",
+      "engine": "webcodecs",
+      "codec": "avc1.640028",
+      "ms": 11794,
+      "loadMs": 0,
+      "bytes": 29224909,
+      "wallMs": 14774,
+      "probe": {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuvj420p",
+        "nb_read_frames": "1194",
+        "duration": 39.8
+      }
+    },
+    {
+      "browser": "Playwright WebKit",
+      "version": "27.2",
+      "avc": "High 4.0 supported",
+      "detected": "webcodecs",
+      "engine": "webcodecs",
+      "codec": "avc1.424028",
+      "ms": 5578,
+      "loadMs": 0,
+      "bytes": 29965598,
+      "wallMs": 8874,
+      "probe": {
+        "codec_name": "h264",
+        "profile": "Baseline",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuvj420p",
+        "nb_read_frames": "1194",
+        "duration": 39.8
+      }
+    },
+    {
+      "browser": "Playwright Firefox",
+      "error": "Didn't start on this Mac (“Could not find profile folder.”), so it wasn't measured."
+    }
+  ]
+}
